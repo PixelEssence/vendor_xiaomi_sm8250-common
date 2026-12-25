@@ -8,12 +8,14 @@ service wfdservice /system_ext/bin/wfdservice
     user system
     disabled
     oneshot
+    seccomp_policy /system_ext/etc/seccomp_policy/wfdservice64.policy
 
-service wfdservice64 /system_ext/bin/wfdservice64
+service wfdservice64 /system_ext/bin/wfdservice
     class main
     user system
     disabled
     oneshot
+    seccomp_policy /system_ext/etc/seccomp_policy/wfdservice64.policy
 
 on property:vendor.wfdservice=enable
     start wfdservice
